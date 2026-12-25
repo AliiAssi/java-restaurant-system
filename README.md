@@ -1,49 +1,40 @@
-# 🍽️ java-restaurant-system
+# Java restaurant system
 
-## 📖 Project Description
+A desktop app for running a restaurant, built with Java Swing and MySQL. I built it with Ali Diab to practice object-oriented design patterns.
 
-A Java-based Restaurant Management System with separate Admin and Chef roles. Manage employees, products, and orders with user-friendly GUI and dynamic salary calculations.
+## What it does
 
----
+- **Admins** manage admins, chefs and products, and see salaries.
+- **Chefs** see their salary and bonus, and update or cancel orders.
 
-## 🛠️ Technology Stack
+There is no customer side. The orders come from the sample data.
 
-* Java
-* MySQL
-* Java Swing GUI
-* Design Patterns: Strategy, Command, Adapter
-* MySQL Connector (.jar)
-* Recommended IDE: IntelliJ IDEA
+## Design patterns
 
----
+| Pattern | Used for | Folder in `src/Model` |
+|---|---|---|
+| Strategy | Salary rules for admins and chefs | `Strategy_Pattern_forSalaryCalculation` |
+| Command | Updating and canceling orders | `CommandDesignPatternForOrderActions` |
+| Decorator | Turning a product into a combo | `ProductPackage` |
+| Adapter | Converting salaries to another unit | `adapterDesignPattern` |
+| Singleton | One shared database connection | `DataBaseConnection.java` |
 
-## 🚀 Installation & Setup
+## Run it
 
-1. 💻 Install **XAMPP** to run Apache & MySQL servers.
-2. 📥 Import the `sqlFile.sql` into **phpMyAdmin** to set up the database.
-3. 🛠️ Open the project in **IntelliJ IDEA** or **Eclipse**.
-4. ▶️ Start the **MySQL server** via XAMPP control panel.
-5. ▶️ Run the **main class** to launch the app.
+You need Java, MySQL (XAMPP works) and an IDE such as IntelliJ IDEA.
 
----
+1. Create a database named `restaurant management system`, with the spaces.
+2. Import `DataBase/restaurant_management_system.sql` into it.
+3. Open the `Restaurant Mangement System` folder in your IDE. The MySQL connector `.jar` is included, so add it to the classpath if your IDE does not.
+4. Run `src/Main.java`.
 
-## 🎯 Usage Overview
+The app connects as `root` with no password, which is the XAMPP default. You can change that in `src/Model/DataBaseConnection.java`.
 
-* 🔐 Login as **Admin** or **Chef** with Gmail and password.
-* 🧑‍💼 **Admin:** Manage admins, chefs, and products (view/update/delete).
-* 👨‍🍳 **Chef:** View salary & bonus info, accept/delete orders, update order status.
-* 🧩 Utilizes design patterns for flexible salary calculation and command execution.
+Sample accounts, both with the password `pass`:
 
----
+| Role | Email |
+|---|---|
+| Admin | admin@example.com |
+| Chef | chef@example.com |
 
-## 👥 Project Participants
-
-* Ali Assi
-* Ali Diab
----
-
-## 🤝 Contributing
-
-Contributions welcome! Fork the repo, make changes, and submit pull requests. Report issues as needed.
-
----
+This is a learning project: passwords are stored as plain text, so don't use it with real accounts.
